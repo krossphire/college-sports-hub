@@ -18,3 +18,7 @@ First public release of College Sports Hub, a game-day card for any NCAA Divisio
 - ESPN's endpoints are unofficial and may change.
 
 See CHANGELOG.md for details.
+
+## License
+
+Licensed under the Apache License 2.0.

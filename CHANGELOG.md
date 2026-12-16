@@ -6,6 +6,8 @@ All notable changes to College Sports Hub are listed here.
 
 First public release.
 
+Licensed under Apache-2.0.
+
 ### Added
 - Game-day card for any NCAA Division I school: football, men's basketball, and baseball, plus optional women's basketball and softball.
 - Upcoming, live, and final screens, with live situation details for football, baseball, and basketball.

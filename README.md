@@ -103,4 +103,6 @@ Tested with Pixlet v0.34.0.
 
 ## License
 
-Not chosen yet. See the repository owner before reusing this code.
+Apache License 2.0. See [LICENSE](LICENSE).
+
+Copyright 2026 Andrew Holmes.
