@@ -1,0 +1,257 @@
+{
+  "iso_and_schedule": [
+    {
+      "id": "ev_iso_sec",
+      "date": "2026-10-24T22:00:00Z",
+      "competitions": [
+        {
+          "date": "2026-10-24T22:00:00Z",
+          "timeValid": true,
+          "neutralSite": true,
+          "geoBroadcasts": [
+            {"type": {"shortName": "TV"}, "market": {"type": "National"}, "media": {"shortName": "BIG12N+"}}
+          ],
+          "status": {"period": 0, "displayClock": "", "type": {"name": "STATUS_SCHEDULED", "state": "pre", "shortDetail": "10/24 - 6:00 PM EDT"}},
+          "competitors": [
+            {"id": "8", "homeAway": "home", "team": {"id": "8", "abbreviation": "ARK"}, "curatedRank": {"current": 14}},
+            {"id": "251", "homeAway": "away", "team": {"id": "251", "abbreviation": "TEX"}, "curatedRank": {"current": 5}}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ev_iso_offset_frac",
+      "date": "2026-10-25T14:30:00.000-05:00",
+      "competitions": [
+        {
+          "date": "2026-10-25T14:30:00.000-05:00",
+          "timeValid": true,
+          "neutralSite": false,
+          "broadcasts": [
+            {"market": "national", "names": ["The CW Network"]}
+          ],
+          "status": {"period": 0, "displayClock": "", "type": {"name": "STATUS_SCHEDULED", "state": "pre", "shortDetail": "10/25"}},
+          "competitors": [
+            {"id": "8", "homeAway": "away", "team": {"id": "8", "abbreviation": "ARK"}, "curatedRank": {"current": 99}},
+            {"id": "99", "homeAway": "home", "team": {"id": "99", "abbreviation": "LSU"}, "curatedRank": {"current": 17}}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ev_iso_garbage",
+      "date": "NOT-A-DATE",
+      "competitions": [
+        {
+          "date": "NOT-A-DATE",
+          "status": {"type": {"name": "STATUS_SCHEDULED", "state": "pre"}},
+          "competitors": [
+            {"id": "8", "homeAway": "home", "team": {"id": "8", "abbreviation": "ARK"}},
+            {"id": "2", "homeAway": "away", "team": {"id": "2", "abbreviation": "AUB"}}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ev_canceled",
+      "date": "2026-10-24T20:00Z",
+      "competitions": [
+        {
+          "date": "2026-10-24T20:00Z",
+          "status": {"type": {"name": "STATUS_CANCELED", "state": "post"}},
+          "competitors": [
+            {"id": "8", "homeAway": "home", "team": {"id": "8", "abbreviation": "ARK"}},
+            {"id": "2", "homeAway": "away", "team": {"id": "2", "abbreviation": "AUB"}}
+          ]
+        }
+      ]
+    }
+  ],
+  "tbd_game_day": [
+    {
+      "id": "ev_tbd_midnight_est",
+      "date": "2027-02-06T05:00Z",
+      "timeValid": false,
+      "competitions": [
+        {
+          "date": "2027-02-06T05:00Z",
+          "timeValid": false,
+          "neutralSite": false,
+          "broadcasts": [
+            {"type": {"shortName": "TV"}, "market": {"type": "National"}, "media": {"shortName": "SEC Network"}}
+          ],
+          "status": {"type": {"name": "STATUS_SCHEDULED", "state": "pre", "shortDetail": "TBD"}},
+          "competitors": [
+            {"id": "8", "homeAway": "home", "team": {"id": "8", "abbreviation": "ARK"}, "curatedRank": {"current": 99}},
+            {"id": "145", "homeAway": "away", "team": {"id": "145", "abbreviation": "MISS"}, "curatedRank": {"current": 99}}
+          ]
+        }
+      ]
+    }
+  ],
+  "states_and_live": {
+    "fb_live_sit": {
+      "id": "fb_live_1",
+      "date": "2026-10-24T15:00Z",
+      "competitions": [
+        {
+          "date": "2026-10-24T15:00Z",
+          "timeValid": true,
+          "situation": {
+            "shortDownDistanceText": "3rd & 7",
+            "possession": "8"
+          },
+          "status": {"period": 3, "displayClock": "5:12", "type": {"name": "STATUS_IN_PROGRESS", "state": "in", "shortDetail": "5:12 - 3rd"}},
+          "competitors": [
+            {"id": "8", "homeAway": "home", "team": {"id": "8", "abbreviation": "ARK"}, "score": {"displayValue": "24"}, "curatedRank": {"current": 14}},
+            {"id": "145", "homeAway": "away", "team": {"id": "145", "abbreviation": "MISS"}, "score": {"displayValue": "17"}, "curatedRank": {"current": 8}}
+          ]
+        }
+      ]
+    },
+    "fb_live_ot": {
+      "id": "fb_ot_1",
+      "date": "2026-10-24T14:00Z",
+      "competitions": [
+        {
+          "date": "2026-10-24T14:00Z",
+          "timeValid": true,
+          "status": {"period": 5, "displayClock": "0:00", "type": {"name": "STATUS_IN_PROGRESS", "state": "in", "shortDetail": "OT"}},
+          "competitors": [
+            {"id": "8", "homeAway": "home", "team": {"id": "8", "abbreviation": "ARK"}, "score": {"displayValue": "31"}, "curatedRank": {"current": 99}},
+            {"id": "99", "homeAway": "away", "team": {"id": "99", "abbreviation": "LSU"}, "score": {"displayValue": "31"}, "curatedRank": {"current": 10}}
+          ]
+        }
+      ]
+    },
+    "mbb_live_ot_bonus": {
+      "id": "mbb_ot_1",
+      "date": "2026-10-24T15:00Z",
+      "competitions": [
+        {
+          "date": "2026-10-24T15:00Z",
+          "timeValid": true,
+          "situation": {"isBonus": true},
+          "status": {"period": 3, "displayClock": "1:42", "type": {"name": "STATUS_IN_PROGRESS", "state": "in", "shortDetail": "1:42 - OT"}},
+          "competitors": [
+            {"id": "8", "homeAway": "home", "team": {"id": "8", "abbreviation": "ARK"}, "score": {"displayValue": "78"}, "curatedRank": {"current": 9}},
+            {"id": "153", "homeAway": "away", "team": {"id": "153", "abbreviation": "UNC"}, "score": {"displayValue": "76"}, "curatedRank": {"current": 11}}
+          ]
+        }
+      ]
+    },
+    "bsb_live_sit": {
+      "id": "bsb_live_1",
+      "date": "2026-10-24T15:00Z",
+      "competitions": [
+        {
+          "date": "2026-10-24T15:00Z",
+          "timeValid": true,
+          "situation": {
+            "outs": 2,
+            "balls": 3,
+            "strikes": 2,
+            "onFirst": true,
+            "onSecond": false,
+            "onThird": true
+          },
+          "status": {"period": 7, "displayClock": "", "type": {"name": "STATUS_IN_PROGRESS", "state": "in", "shortDetail": "Bottom 7th"}},
+          "competitors": [
+            {"id": "58", "homeAway": "home", "team": {"id": "58", "abbreviation": "ARK"}, "score": {"displayValue": "5"}, "curatedRank": {"current": 12}},
+            {"id": "120", "homeAway": "away", "team": {"id": "120", "abbreviation": "VAN"}, "score": {"displayValue": "3"}, "curatedRank": {"current": 4}}
+          ]
+        }
+      ]
+    },
+    "bsb_rain_delay_pre": {
+      "id": "bsb_dly_1",
+      "date": "2026-10-24T18:00Z",
+      "competitions": [
+        {
+          "date": "2026-10-24T18:00Z",
+          "timeValid": true,
+          "status": {"type": {"name": "STATUS_RAIN_DELAY", "state": "pre", "shortDetail": "Rain Delay"}},
+          "competitors": [
+            {"id": "58", "homeAway": "home", "team": {"id": "58", "abbreviation": "ARK"}, "curatedRank": {"current": 12}},
+            {"id": "55", "homeAway": "away", "team": {"id": "55", "abbreviation": "AUB"}, "curatedRank": {"current": 99}}
+          ]
+        }
+      ]
+    },
+    "bsb_suspended_overnight": {
+      "id": "bsb_susp_1",
+      "date": "2026-10-23T23:00Z",
+      "competitions": [
+        {
+          "date": "2026-10-23T23:00Z",
+          "timeValid": true,
+          "status": {"period": 5, "type": {"name": "STATUS_SUSPENDED", "state": "in", "shortDetail": "Suspended"}},
+          "competitors": [
+            {"id": "58", "homeAway": "home", "team": {"id": "58", "abbreviation": "ARK"}, "score": {"displayValue": "4"}, "curatedRank": {"current": 12}},
+            {"id": "126", "homeAway": "away", "team": {"id": "126", "abbreviation": "TEX"}, "score": {"displayValue": "4"}, "curatedRank": {"current": 5}}
+          ]
+        }
+      ]
+    },
+    "bsb_ppd_past": {
+      "id": "bsb_ppd_1",
+      "date": "2026-10-24T15:00Z",
+      "competitions": [
+        {
+          "date": "2026-10-24T15:00Z",
+          "timeValid": true,
+          "status": {"type": {"name": "STATUS_POSTPONED", "state": "pre", "shortDetail": "Postponed"}},
+          "competitors": [
+            {"id": "58", "homeAway": "home", "team": {"id": "58", "abbreviation": "ARK"}, "curatedRank": {"current": 12}},
+            {"id": "55", "homeAway": "away", "team": {"id": "55", "abbreviation": "AUB"}, "curatedRank": {"current": 99}}
+          ]
+        }
+      ]
+    },
+    "bsb_dh_g1": {
+      "id": "bsb_dh_1",
+      "date": "2026-10-24T18:00Z",
+      "competitions": [
+        {
+          "date": "2026-10-24T18:00Z",
+          "timeValid": true,
+          "status": {"type": {"name": "STATUS_SCHEDULED", "state": "pre", "shortDetail": "10/24"}},
+          "competitors": [
+            {"id": "58", "homeAway": "home", "team": {"id": "58", "abbreviation": "ARK"}, "curatedRank": {"current": 12}},
+            {"id": "126", "homeAway": "away", "team": {"id": "126", "abbreviation": "TEX"}, "curatedRank": {"current": 5}}
+          ]
+        }
+      ]
+    },
+    "bsb_dh_g2": {
+      "id": "bsb_dh_2",
+      "date": "2026-10-24T21:30Z",
+      "competitions": [
+        {
+          "date": "2026-10-24T21:30Z",
+          "timeValid": true,
+          "status": {"type": {"name": "STATUS_SCHEDULED", "state": "pre", "shortDetail": "10/24"}},
+          "competitors": [
+            {"id": "58", "homeAway": "home", "team": {"id": "58", "abbreviation": "ARK"}, "curatedRank": {"current": 12}},
+            {"id": "126", "homeAway": "away", "team": {"id": "126", "abbreviation": "TEX"}, "curatedRank": {"current": 5}}
+          ]
+        }
+      ]
+    },
+    "bsb_final_11": {
+      "id": "bsb_fin_11",
+      "date": "2026-10-23T22:00Z",
+      "competitions": [
+        {
+          "date": "2026-10-23T22:00Z",
+          "timeValid": true,
+          "status": {"period": 11, "type": {"name": "STATUS_FINAL", "state": "post", "shortDetail": "Final/11"}},
+          "competitors": [
+            {"id": "58", "homeAway": "home", "winner": true, "team": {"id": "58", "abbreviation": "ARK"}, "score": {"displayValue": "7"}, "curatedRank": {"current": 12}},
+            {"id": "85", "homeAway": "away", "winner": false, "team": {"id": "85", "abbreviation": "LSU"}, "score": {"displayValue": "6"}, "curatedRank": {"current": 8}}
+          ]
+        }
+      ]
+    }
+  }
+}

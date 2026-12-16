@@ -1,0 +1,122 @@
+{
+  "games": [
+    {
+      "game": {
+        "gameID": "ncaa_osu_1",
+        "startTimeEpoch": "1792864800",
+        "startTime": "7:00 PM ET",
+        "gameState": "live",
+        "currentPeriod": "OT",
+        "contestClock": "2:05",
+        "network": "Big Ten Network+",
+        "finalMessage": "",
+        "home": {
+          "score": "82",
+          "winner": false,
+          "rank": "3",
+          "names": {"char6": "OHIOST", "short": "Ohio St.", "seo": "ohio-st"}
+        },
+        "away": {
+          "score": "80",
+          "winner": false,
+          "rank": "99",
+          "names": {"char6": "MICHST", "short": "Michigan St.", "seo": "michigan-st"}
+        }
+      }
+    },
+    {
+      "game": {
+        "gameID": "ncaa_mia_1",
+        "startTimeEpoch": "1792875600",
+        "startTime": "10:00 PM ET",
+        "gameState": "pre",
+        "currentPeriod": "",
+        "contestClock": "",
+        "network": "ACC Network",
+        "finalMessage": "",
+        "home": {
+          "score": "",
+          "winner": false,
+          "rank": "",
+          "names": {"char6": "MIAMI", "short": "Miami (FL)", "seo": "miami-fl"}
+        },
+        "away": {
+          "score": "",
+          "winner": false,
+          "rank": "0",
+          "names": {"char6": "FLA ST", "short": "Florida St.", "seo": "florida-st"}
+        }
+      }
+    },
+    {
+      "game": {
+        "gameID": "ncaa_sju_final",
+        "startTimeEpoch": "1792778400",
+        "startTime": "7:00 PM ET",
+        "gameState": "final",
+        "currentPeriod": "",
+        "contestClock": "",
+        "network": "",
+        "finalMessage": "FINAL/OT",
+        "home": {
+          "score": "74",
+          "rank": "15",
+          "names": {"char6": "STJOHN", "short": "St. John's (NY)", "seo": "st-johns-ny"}
+        },
+        "away": {
+          "score": "71",
+          "rank": "",
+          "names": {"char6": "SE LA", "short": "Southeastern La.", "seo": "southeastern-la"}
+        }
+      }
+    },
+    {
+      "game": {
+        "gameID": "ncaa_ppd_mixed",
+        "startTimeEpoch": "1792868400",
+        "startTime": "8:00 PM ET",
+        "gameState": "pre",
+        "currentPeriod": "",
+        "contestClock": "",
+        "network": "",
+        "finalMessage": "Postponed",
+        "home": {
+          "score": "",
+          "winner": false,
+          "rank": "",
+          "names": {"char6": "ARK", "short": "Arkansas", "seo": "arkansas"}
+        },
+        "away": {
+          "score": "",
+          "winner": false,
+          "rank": "",
+          "names": {"char6": "AUB", "short": "Auburn", "seo": "auburn"}
+        }
+      }
+    },
+    {
+      "game": {
+        "gameID": "ncaa_canceled",
+        "startTimeEpoch": "1792868400",
+        "startTime": "8:00 PM ET",
+        "gameState": "canceled",
+        "currentPeriod": "",
+        "contestClock": "",
+        "network": "",
+        "finalMessage": "CANCELED",
+        "home": {
+          "score": "",
+          "winner": false,
+          "rank": "",
+          "names": {"char6": "ARK", "short": "Arkansas", "seo": "arkansas"}
+        },
+        "away": {
+          "score": "",
+          "winner": false,
+          "rank": "",
+          "names": {"char6": "MISS", "short": "Ole Miss", "seo": "ole-miss"}
+        }
+      }
+    }
+  ]
+}

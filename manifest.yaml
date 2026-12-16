@@ -1,0 +1,17 @@
+---
+id: college-sports-hub
+name: College Sports
+summary: College game-day card
+desc: Shows any Division I college team's football, men's basketball and baseball games (women's basketball and softball optional) from 48 hours before the start until 48 hours after the final. Upcoming games show date, time and TV; live games show score, clock and situation; finished games show the result (with optional spoiler-free mode). Hides itself when nothing qualifies.
+author: Andrew Holmes
+fileName: college_sports_hub.star
+packageName: collegesportshub
+recommendedInterval: 5
+category: sports
+tags:
+  - college
+  - ncaa
+  - sports
+  - football
+  - basketball
+  - baseball

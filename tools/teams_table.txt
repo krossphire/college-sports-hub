@@ -1,0 +1,365 @@
+Abilene Christian|Wildcats|ACU|592D82|2000|=|=|315|669
+Air Force|Falcons|AF|003594|2005|=|=|155|567
+Akron|Zips|AKR|041E42|2006|=|=|316|670
+Alabama|Crimson Tide|ALA|9E1B32|333|=|=|148|560
+Alabama A&M|Bulldogs|AAMU|790000|2010|=|=|317|671
+Alabama State|Hornets|ALST|E9A900|2011|=|=|318|672
+Alcorn State|Braves|ALCN|4B0058|2016|=|=|260|623|alcorn
+American University|Eagles|AMER|C41130|44||=|319|673|american
+App State|Mountaineers|APP|FFCD00|2026|=|=|271|634|appalachian-st
+Arizona|Wildcats|ARIZ|CC0033|12|=|=|60|472
+Arizona State|Sun Devils|ASU|FFC627|9|=|=|59|471
+Arkansas|Razorbacks|ARK|A32136|8|=|=|58|470
+Arkansas State|Red Wolves|ARST|CC092F|2032|=|=|320|674
+Arkansas-Pine Bluff|Golden Lions|UAPB|E0AA0F|2029|=|=|321|675|ark-pine-bluff
+Army|Black Knights|ARMY|D3BC8D|349|=|=|151|563
+Auburn|Tigers|AUB|002B5C|2|=|=|55|467
+Austin Peay|Governors|APSU|8E0B0B|2046|=|=|156|568
+Ball State|Cardinals|BALL|BA0C2F|2050|=|=|157|569
+Baylor|Bears|BAY|154734|239|=|=|121|533
+Bellarmine|Knights|BELL|334155|91||=|1143|1150
+Belmont|Bruins|BEL|182142|2057||=|262|625
+Bethune-Cookman|Wildcats|BCU|7B1831|2065|=|=|158|570
+Binghamton|Bearcats|BING|00614A|2066||=|292|646
+Boise State|Broncos|BOIS|0033A0|68|=|=|1139|676
+Boston College|Eagles|BC|8C2232|103|=|=|86|498
+Boston University|Terriers|BU|CC0000|104||=|323|677|boston-u
+Bowling Green|Falcons|BGSU|FD5000|189|=|=|106|518
+Bradley|Braves|BRAD|B70002|71||=|324|678
+Brown|Bears|BRWN|411E09|225|=|=|116|528
+Bryant|Bulldogs|BRY|9F8343|2803|=|=|299|653
+Bucknell|Bison|BUCK|00316E|2083|=|=|313|667
+Buffalo|Bulls|BUF|005BBB|2084|=|=|325|679
+Butler|Bulldogs|BTLR|0D1361|2086|=|=|326|680
+BYU|Cougars|BYU|0047BA|252|=|=|127|539
+Cal Poly|Mustangs|CP|1E4D2B|13|=|=|61|473
+Cal State Bakersfield|Roadrunners|CSUB|003BAB|2934||=|327|681|bakersfield
+Cal State Fullerton|Titans|CSUF|003767|2239||=|165|577
+Cal State Northridge|Matadors|CSUN|B50000|2463||=|185|597
+California|Golden Bears|CAL|041E42|25|=|=|65|477
+California Baptist|Lancers|CBU|334155|2856||=|1105|1104
+Campbell|Fighting Camels|CAM|334155|2097|=|=|293|647
+Canisius|Golden Griffins|CAN|004A81|2099||=|298|652
+Central Arkansas|Bears|CARK|A7A9AC|2110|=|=|306|660
+Central Connecticut|Blue Devils|CCSU|1B49A2|2115|=|=|159|571|central-conn-st
+Central Michigan|Chippewas|CMU|4C0027|2117|=|=|328|682
+Charleston|Cougars|COFC|7A2531|232||=|118|530|col-of-charleston
+Charleston Southern|Buccaneers|CHSO|2E3192|2127|=|=|329|683
+Charlotte|49ers|CLT|005035|2429|=|=|180|592
+Chattanooga|Mocs|UTC|00386B|236|=|=|330|684
+Chicago State|Cougars|CHST|006700|2130|=|=||685
+Cincinnati|Bearcats|CIN|E00122|2132|=|=|161|573
+Clemson|Tigers|CLEM|F56600|228|=|=|117|529
+Cleveland State|Vikings|CLE|006633|325||=|332|686
+Coastal Carolina|Chanticleers|CCU|006F71|324|=|=|146|558
+Colgate|Raiders|COLG|821019|2142|=|=|333|687
+Colorado|Buffaloes|COLO|CFB87C|38|=|=|334|688
+Colorado State|Rams|CSU|004C23|36|=|=|335|689
+Columbia|Lions|COLU|7BA4DB|171|=|=|284|638
+Coppin State|Eagles|COPP|2E3192|2154||=|162|574
+Cornell|Big Red|COR|B31B1B|172|=|=|336|690
+Creighton|Bluejays|CREI|005CA9|156||=|98|510
+Dartmouth|Big Green|DART|005730|159|=|=|100|512
+Davidson|Wildcats|DAV|E51837|2166|=|=|337|691
+Dayton|Flyers|DAY|004B8D|2168|=|=|338|692
+Delaware|Blue Hens|DEL|00539F|48|=|=|339|693
+Delaware State|Hornets|DSU|009CDB|2169|=|=|340|694
+Denver|Pioneers|DEN|98002E|2172||=|341|695
+DePaul|Blue Demons|DEP|2D649C|305||=|342|696
+Detroit Mercy|Titans|DETM|165B9E|2174||=|343|697
+Drake|Bulldogs|DRKE|005596|2181|=|=|344|698
+Drexel|Dragons|DREX|FFD65A|2182||=|345|699
+Duke|Blue Devils|DUKE|00539B|150|=|=|93|505
+Duquesne|Dukes|DUQ|002D62|2184|=|=|346|700
+East Carolina|Pirates|ECU|582C83|151|=|=|94|506
+East Tennessee State|Buccaneers|ETSU|002D61|2193|=|=|304|658|east-tenn-st
+East Texas A&M|Lions|ETAM|334155|2837|=|=||1237|texas-am-commerce
+Eastern Illinois|Panthers|EIU|BEBAB9|2197|=|=|347|701
+Eastern Kentucky|Colonels|EKU|660819|2198|=|=|348|702
+Eastern Michigan|Eagles|EMU|006938|2199|=|=|349|703
+Eastern Washington|Eagles|EWU|A10022|331|=|=|350|704
+Elon|Phoenix|ELON|B59A57|2210|=|=|303|657
+Evansville|Purple Aces|EVAN|663399|339||=|149|561
+Fairfield|Stags|FAIR|334155|2217||=|351|705
+Fairleigh Dickinson|Knights|FDU|72293C|161||=|352|706
+Florida|Gators|FLA|0021A5|57|=|=|75|487
+Florida A&M|Rattlers|FAMU|F89728|50|=|=|353|707
+Florida Atlantic|Owls|FAU|003366|2226|=|=|163|575
+Florida Gulf Coast|Eagles|FGCU|00885A|526||=|291|645
+Florida International|Panthers|FIU|091F3F|2229|=|=|164|576|fiu
+Florida State|Seminoles|FSU|782F40|52|=|=|72|484
+Fordham|Rams|FOR|830032|2230|=|=|354|708
+Fresno State|Bulldogs|FRES|B1102B|278|=|=|137|549
+Furman|Paladins|FUR|582C83|231|=|=|355|709
+Gardner-Webb|Runnin' Bulldogs|GWEB|C12535|2241|=|=|356|710
+George Mason|Patriots|GMU|016600|2244||=|166|578
+George Washington|Revolutionaries|GW|002843|45||=|71|483
+Georgetown|Hoyas|GTWN|001C58|46|=|=|357|711
+Georgia|Bulldogs|UGA|BA0C2F|61|=|=|78|490
+Georgia Southern|Eagles|GASO|041E42|290|=|=|138|550|ga-southern
+Georgia State|Panthers|GAST|0039A6|2247|=|=|358|712
+Georgia Tech|Yellow Jackets|GT|B3A369|59|=|=|77|489
+Gonzaga|Bulldogs|GONZ|041E42|2250||=|287|641
+Grambling|Tigers|GRAM|EE8601|2755|=|=|359|713
+Grand Canyon|Lopes|GCU|522398|2253||=|360|714
+Green Bay|Phoenix|GB|006633|2739||=|361|715
+Hampton|Pirates|HAMP|0067AC|2261|=|=|362|716
+Harvard|Crimson|HARV|990000|108|=|=|363|717
+Hawai'i|Rainbow Warriors|HAW|005737|62|=|=|79|491|hawaii
+High Point|Panthers|HPU|330072|2272||=|364|718
+Hofstra|Pride|HOF|003594|2275||=|365|719
+Holy Cross|Crusaders|HC|582C83|107|=|=|366|720
+Houston|Cougars|HOU|C8102E|248|=|=|124|536
+Houston Christian|Huskies|HCU|00539C|2277|=|=|367|721
+Howard|Bison|HOW|003A63|47|=|=|368|722
+Idaho|Vandals|IDHO|8C6E4A|70|=|=|369|723
+Idaho State|Bengals|IDST|EF8C00|304|=|=|370|724
+Illinois|Fighting Illini|ILL|FF5F05|356|=|=|153|565
+Illinois State|Redbirds|ILST|CE1126|2287|=|=|288|642
+Incarnate Word|Cardinals|UIW|334155|2916|=|=|371|725|uiw
+Indiana|Hoosiers|IU|970310|84|=|=|294|648
+Indiana State|Sycamores|INST|00669A|282|=|=|308|662
+Iona|Gaels|IONA|6F2C3E|314||=|372|726
+Iowa|Hawkeyes|IOWA|231F20|2294|=|=|167|579
+Iowa State|Cyclones|ISU|AE192D|66|=|=|373|727
+IU Indianapolis|Jaguars|IUIN|A81F30|85||=|375|729|iu-indy
+Jackson State|Tigers|JKST|123297|2296|=|=|285|639
+Jacksonville|Dolphins|JAX|00523E|294||=|139|551
+Jacksonville State|Gamecocks|JXST|CC0000|55|=|=|73|485
+James Madison|Dukes|JMU|450084|256|=|=|129|541
+Kansas|Jayhawks|KU|0051BA|2305|=|=|168|580
+Kansas City|Roos|KC|004B87|140||=|451|805|umkc
+Kansas State|Wildcats|KSU|330A57|2306|=|=|264|627
+Kennesaw State|Owls|KENN|FDBB30|338|=|=|307|661
+Kent State|Golden Flashes|KENT|002664|2309|=|=|169|581
+Kentucky|Wildcats|UK|0033A0|96|=|=|82|494
+La Salle|Explorers|LAS|003356|2325||=|376|730
+Lafayette|Leopards|LAF|790000|322|=|=|145|557
+Lamar|Cardinals|LAM|334155|2320|=|=|170|582
+Le Moyne|Dolphins|LEM|334155|2330||=|171|583
+Lehigh|Mountain Hawks|LEH|6C2B2A|2329|=|=|377|731
+Liberty|Flames|LIB|0A254E|2335|=|=|172|584
+Lindenwood|Lions|LIN|334155|2815|=|=|926|1240
+Lipscomb|Bisons|LIP|20366C|288||=|378|732
+Little Rock|Trojans|LR|AD0000|2031||=|261|624|ualr
+Long Beach State|Beach|LBSU|334155|299||=|141|553
+Long Island University|Sharks|LIU|50C9F7|112358|2341|=|379|733
+Longwood|Lancers|LONG|003273|2344||=|380|734
+Louisiana|Ragin' Cajuns|UL|CE181E|309|=|=|144|556
+Louisiana Tech|Bulldogs|LT|003087|2348|=|=|173|585
+Louisville|Cardinals|LOU|C9001F|97|=|=|83|495
+Loyola Chicago|Ramblers|LUC|9D1244|2350||=|381|735
+Loyola Maryland|Greyhounds|L-MD|76A7A0|2352||=|382|736
+Loyola Marymount|Lions|LMU|880029|2351||=|174|586
+LSU|Tigers|LSU|461D76|99|=|=|85|497
+LSU New Orleans|Privateers|NOLA|461D7C|2443||=|184|
+Maine|Black Bears|ME|127DBE|311|=|=|259|622
+Manhattan|Jaspers|MAN|4F8537|2363||=|265|628
+Marist|Red Foxes|MRST|E53730|2368|=|=|175|587
+Marquette|Golden Eagles|MARQ|003366|269||=|383|737
+Marshall|Thundering Herd|MRSH|00B140|276|=|=|384|738
+Maryland|Terrapins|MD|CE1126|120|=|=|87|499
+Maryland Eastern Shore|Hawks|UMES|5C2301|2379||=|385|739
+Massachusetts|Minutemen|MASS|881C1C|113|=|=|386|740
+McNeese|Cowboys|MCN|00529C|2377|=|=|387|741
+Memphis|Tigers|MEM|004991|235|=|=|119|531
+Mercer|Bears|MER|FF7F29|2382|=|=|295|649
+Mercyhurst|Lakers|MERC|334155|2385|=|=|129698|129697
+Merrimack|Warriors|MRMK|2F4F93|2771|=|=|1148|1141
+Miami|Hurricanes|MIA|F47423|2390|=|=|176|588|miami-fl
+Miami (OH)|RedHawks|M-OH|C41230|193|=|=|107|519
+Michigan|Wolverines|MICH|00274C|130|=|=|89|501
+Michigan State|Spartans|MSU|173F35|127|=|=|88|500
+Middle Tennessee|Blue Raiders|MTSU|036EB7|2393|=|=|177|589|middle-tenn
+Milwaukee|Panthers|MILW|FFC20E|270||=|135|547
+Minnesota|Golden Gophers|MINN|5E0A2F|135|=|=|90|502
+Mississippi State|Bulldogs|MSST|5D1725|344|=|=|150|562
+Mississippi Valley State|Delta Devils|MVSU|005328|2400|=|=|388|742|mississippi-val
+Missouri|Tigers|MIZ|F1B82D|142|=|=|91|503
+Missouri State|Bears|MOST|5E0009|2623|=|=|197|609
+Monmouth|Hawks|MONM|334155|2405|=|=|178|590
+Montana|Grizzlies|MONT|751D4A|149|=|=|389|743
+Montana State|Bobcats|MTST|00205C|147|=|=|390|744
+Morehead State|Eagles|MORE|094FA3|2413|=|=|391|745
+Morgan State|Bears|MORG|014786|2415|=|=|392|746
+Mount St. Mary's|Mountaineers|MSM|005596|116||=|393|747|mt-st-marys
+Murray State|Racers|MUR|002148|93|=|=|394|748
+Navy|Midshipmen|NAVY|00225B|2426|=|=|179|591
+NC State|Wolfpack|NCSU|CC0000|152|=|=|95|507|north-carolina-st
+Nebraska|Cornhuskers|NEB|E31937|158|=|=|99|511
+Nevada|Wolf Pack|NEV|041E42|2440|=|=|183|595
+New Hampshire|Wildcats|UNH|004990|160|=|=|397|751
+New Haven|Chargers|NHVN|041E42|2441|=|=|129706|129708
+New Mexico|Lobos|UNM|BA0C2F|167|=|=|104|516
+New Mexico State|Aggies|NMSU|7E141B|166|=|=|103|515
+Niagara|Purple Eagles|NIA|69207E|315||=|398|752
+Nicholls|Colonels|NICH|C41230|2447|=|=|399|753|nicholls-st
+NJIT|Highlanders|NJIT|EE3024|2885||=|395|749
+Norfolk State|Spartans|NORF|0C8968|2450|=|=|400|754
+North Alabama|Lions|UNA|663399|2453|=|=|1103|1106
+North Carolina|Tar Heels|UNC|7BAFD4|153|=|=|96|508
+North Carolina A&T|Aggies|NCAT|004684|2448|=|=|401|755|nc-at
+North Carolina Central|Eagles|NCCU|880023|2428|=|=|402|756|nc-central
+North Dakota|Fighting Hawks|UND|00A26B|155|=|=|403|757
+North Dakota State|Bison|NDSU|01402A|2449|=|=|310|664
+North Florida|Ospreys|UNF|004B8D|2454||=|296|650
+North Texas|Mean Green|UNT|068F33|249|=|=|404|758
+Northeastern|Huskies|NE|CC0001|111||=|405|759
+Northern Arizona|Lumberjacks|NAU|003976|2464|=|=|406|760
+Northern Colorado|Bears|UNCO|13558D|2458|=|=|407|761
+Northern Illinois|Huskies|NIU|C8102E|2459|=|=|408|762
+Northern Iowa|Panthers|UNI|473282|2460|=|=|409|763|uni
+Northern Kentucky|Norse|NKU|FFC82E|94||=|410|764
+Northwestern|Wildcats|NU|492F92|77|=|=|411|765
+Northwestern State|Demons|NWST|492F91|2466|=|=|186|598
+Notre Dame|Fighting Irish|ND|062340|87|=|=|81|493
+Oakland|Golden Grizzlies|OAK|BC955C|2473||=|412|766
+Ohio|Bobcats|OHIO|154734|195|=|=|109|521
+Ohio State|Buckeyes|OSU|BA0C2F|194|=|=|108|520
+Oklahoma|Sooners|OU|990000|201|=|=|112|524
+Oklahoma State|Cowboys|OKST|FE5C00|197|=|=|110|522
+Old Dominion|Monarchs|ODU|003768|295|=|=|140|552
+Ole Miss|Rebels|MISS|13294B|145|=|=|92|504
+Omaha|Mavericks|OMA|E3193E|2437||=|396|750|neb-omaha
+Oral Roberts|Golden Eagles|ORU|002462|198||=|111|523
+Oregon|Ducks|ORE|00934B|2483|=|=|273|636
+Oregon State|Beavers|ORST|DC4405|204|=|=|113|525
+Pacific|Tigers|PAC|F47820|279||=|413|767
+Penn State|Nittany Lions|PSU|334155|213|=|=|414|768
+Pennsylvania|Quakers|PENN|082A74|219|=|=|415|769
+Pepperdine|Waves|PEPP|003A72|2492||=|187|599
+Pittsburgh|Panthers|PITT|003594|221|=|=|115|527
+Portland|Pilots|PORT|330072|2501||=|416|770
+Portland State|Vikings|PRST|00311E|2502|=|=|417|771
+Prairie View A&M|Panthers|PV|582C83|2504|=|=|188|600|prairie-view
+Presbyterian|Blue Hose|PRES|194896|2506|=|=|418|772
+Princeton|Tigers|PRIN|FF6000|163|=|=|101|513
+Providence|Friars|PROV|A3A19E|2507||=|419|773
+Purdue|Boilermakers|PUR|CEB888|2509|=|=|189|601
+Purdue Fort Wayne|Mastodons|PFW|CFB991|2870||=|374|728|fort-wayne
+Queens University|Royals|QUC|192C66|2511||=|1238|1254|queens-nc
+Quinnipiac|Bobcats|QUIN|334155|2514||=|420|774
+Radford|Highlanders|RAD|BC1515|2515||=|421|775
+Rhode Island|Rams|URI|091F3F|227|=|=|422|776
+Rice|Owls|RICE|00205B|242|=|=|122|534
+Richmond|Spiders|RICH|9E0712|257|=|=|130|542
+Rider|Broncs|RID|A80532|2520||=|423|777
+Robert Morris|Colonials|RMU|00214D|2523|=|=|424|778
+Rutgers|Scarlet Knights|RUTG|CE0E2D|164|=|=|102|514
+Sacramento State|Hornets|SAC|00573C|16|=|=|314|668
+Sacred Heart|Pioneers|SHU|A40012|2529|=|=|266|629
+Saint Joseph's|Hawks|JOES|9E1B32|2603||=|425|779
+Saint Louis|Billikens|SLU|00539C|139||=|300|654
+Saint Mary's|Gaels|SMC|D80024|2608||=|426|780|st-marys-ca
+Saint Peter's|Peacocks|SPU|004CC2|2612||=|437|791
+Sam Houston|Bearkats|SHSU|F56423|2534|=|=|190|602|sam-houston-st
+Samford|Bulldogs|SAM|005485|2535|=|=|274|637
+San Diego|Toreros|USD|2F99D4|301|=|=|143|555
+San Diego State|Aztecs|SDSU|A6192E|21|=|=|62|474
+San Francisco|Dons|SF|005A36|2539||=|267|630
+San José State|Spartans|SJSU|0038A8|23|=|=|63|475|san-jose-st
+Santa Clara|Broncos|SCU|690B0B|2541||=|427|781
+SE Louisiana|Lions|SELA|215732|2545|=|=|309|663|southeastern-la
+Seattle U|Redhawks|SEA|BF2E1A|2547||=|428|782|seattle
+Seton Hall|Pirates|HALL|0857B1|2550||=|268|631
+Siena|Saints|SIE|037961|2561||=|311|665
+SIU Edwardsville|Cougars|SIUE|EB1C23|2565||=|429|783
+SMU|Mustangs|SMU|A80000|2567|=|=|433|787
+South Alabama|Jaguars|USA|00205B|6|=|=|57|469
+South Carolina|Gamecocks|SC|73000A|2579|=|=|193|605
+South Carolina State|Bulldogs|SCST|7D1315|2569|=|=|430|784
+South Carolina Upstate|Spartans|UPST|008545|2908||=|453|807|usc-upstate
+South Dakota|Coyotes|SDAK|CD1241|233|=|=|431|785
+South Dakota State|Jackrabbits|SDST|0033A0|2571|=|=|301|655
+South Florida|Bulls|USF|006747|58|=|=|76|488
+Southeast Missouri State|Redhawks|SEMO|C8102E|2546|=|=|191|603|southeast-mo-st
+Southern|Jaguars|SOU|004B97|2582|=|=|194|606|southern-u
+Southern Illinois|Salukis|SIU|85283D|79|=|=|432|786
+Southern Indiana|Screaming Eagles|USI|334155|88||=|1246|1251
+Southern Miss|Golden Eagles|USM|FFC72C|2572|=|=|192|604
+Southern Utah|Thunderbirds|SUU|C72026|253|=|=|434|788
+St. Bonaventure|Bonnies|SBU|70261D|179||=|105|517
+St. John's|Red Storm|SJU|D10000|2599||=|195|607|st-johns-ny
+St. Thomas|Tommies|STMN|334155|2900|=|=|850|1188|st-thomas-mn
+Stanford|Cardinal|STAN|8C1515|24|=|=|64|476
+Stephen F. Austin|Lumberjacks|SFA|393996|2617|=|=|438|792
+Stetson|Hatters|STET|0A5640|56|=|=|74|486
+Stonehill|Skyhawks|STO|334155|284|=|=|1245|1241
+Stony Brook|Seawolves|STBK|990000|2619|=|=|196|608
+Syracuse|Orange|SYR|FF431B|183|=|=|439|793
+Tarleton State|Texans|TAR|334155|2627|=|=|1145|1149
+TCU|Horned Frogs|TCU|4D1979|2628|=|=|198|610
+Temple|Owls|TEM|A41E35|218|=|=|114|526
+Tennessee|Volunteers|TENN|FF8200|2633|=|=|199|611
+Tennessee State|Tigers|TNST|171796|2634|=|=|440|794
+Tennessee Tech|Golden Eagles|TNTC|5A4099|2635|=|=|441|795
+Texas|Longhorns|TEX|AF5C37|251|=|=|126|538
+Texas A&M|Aggies|TA&M|334155|245|=|=|123|535
+Texas A&M-Corpus Christi|Islanders|AMCC|0067C5|357||=|443|797|am-corpus-chris
+Texas Southern|Tigers|TXSO|860038|2640|=|=|200|612
+Texas State|Bobcats|TXST|501214|326|=|=|147|559
+Texas Tech|Red Raiders|TTU|DA291C|2641|=|=|201|613
+The Citadel|Bulldogs|CIT|7BADD3|2643|=||202|614
+Toledo|Rockets|TOL|0B2240|2649|=|=|445|799
+Towson|Tigers|TOW|FFC229|119|=|=|305|659
+Troy|Trojans|TROY|862633|2653|=|=|269|632
+Tulane|Green Wave|TULN|006747|2655|=|=|203|615
+Tulsa|Golden Hurricane|TLSA|003595|202|=|=|446|800
+UAB|Blazers|UAB|1A5632|5|=|=|447|801
+UAlbany|Great Danes|UALB|3D2777|399|=|=|154|566|albany-ny
+UC Davis|Aggies|UCD|002855|302|=|=|448|802
+UC Irvine|Anteaters|UCI|002B5C|300||=|142|554
+UC Riverside|Highlanders|UCR|14234F|27||=|67|479
+UC San Diego|Tritons|UCSD|FFCD00|28||=|1147|1155
+UC Santa Barbara|Gauchos|UCSB|1E1840|2540||=|290|644
+UCF|Knights|UCF|B4A169|2116|=|=|160|572
+UCLA|Bruins|UCLA|2774AE|26|=|=|66|478
+UConn|Huskies|CONN|0C2340|41|=|=|69|481
+UIC|Flames|UIC|001E62|82||=|80|492|ill-chicago
+UL Monroe|Warhawks|ULM|840029|2433|=|=|272|635|la-monroe
+UMass Lowell|River Hawks|UML|00529C|2349||=|449|803|mass-lowell
+UMBC|Retrievers|UMBC|AD860A|2378||=|450|804
+UNC Asheville|Bulldogs|UNCA|003DA5|2427||=|452|806
+UNC Greensboro|Spartans|UNCG|003559|2430||=|181|593
+UNC Wilmington|Seahawks|UNCW|00665E|350||=|152|564
+UNLV|Rebels|UNLV|CF0A2C|2439|=|=|182|594
+USC|Trojans|USC|9D2235|30|=|=|68|480|southern-california
+UT Arlington|Mavericks|UTA|004B7C|250||=|125|537
+UT Martin|Skyhawks|UTM|FF6700|2630|=|=|442|796
+UT Rio Grande Valley|Vaqueros|RGV|DC6000|292||=|932||utrgv
+Utah|Utes|UTAH|BE0000|254|=|=|128|540
+Utah State|Aggies|USU|0F2439|328|=|=|454|808
+Utah Tech|Trailblazers|UTU|334155|3101|=|=|1146|881
+Utah Valley|Wolverines|UVU|004812|3084||=|455|809
+UTEP|Miners|UTEP|FF8200|2638|=|=|456|810
+UTSA|Roadrunners|UTSA|0C2340|2636|=|=|297|651
+Valparaiso|Beacons|VAL|794500|2674|=|=|302|656
+Vanderbilt|Commodores|VAN|CFAE70|238|=|=|120|532
+VCU|Rams|VCU|FFAF00|2670||=|204|616
+Vermont|Catamounts|UVM|154734|261||=|457|811
+Villanova|Wildcats|VILL|00205B|222|=|=|458|812
+Virginia|Cavaliers|UVA|232D4B|258|=|=|131|543
+Virginia Tech|Hokies|VT|6A2C3E|259|=|=|132|544
+VMI|Keydets|VMI|AE122A|2678|=||459|813
+Wagner|Seahawks|WAG|00483A|2681|=|=|460|814
+Wake Forest|Demon Deacons|WAKE|CEB888|154|=|=|97|509
+Washington|Huskies|WASH|33006F|264|=|=|133|545
+Washington State|Cougars|WSU|A60F2D|265|=|=|134|546
+Weber State|Wildcats|WEB|334155|2692|=|=|461|815
+West Florida|Argonauts|UWF|087DC2|2697|110242|=||
+West Georgia|Wolves|WGA|0033A1|2698|=|=|129699|129696
+West Virginia|Mountaineers|WVU|EAAA00|277|=|=|136|548
+Western Carolina|Catamounts|WCU|492F91|2717|=|=|205|617
+Western Illinois|Leathernecks|WIU|4E1E8A|2710|=|=|462|816
+Western Kentucky|Hilltoppers|WKU|E13A3E|98|=|=|84|496
+Western Michigan|Broncos|WMU|532E1F|2711|=|=|463|817
+Wichita State|Shockers|WICH|FFCD00|2724||=|206|618
+William & Mary|Tribe|W&M|115740|2729|=|=|289|643
+Winthrop|Eagles|WIN|9E0B0E|2737||=|207|619
+Wisconsin|Badgers|WIS|A00000|275|=|=|464|818
+Wofford|Terriers|WOF|533B22|2747|=|=|208|620
+Wright State|Raiders|WRST|CBA052|2750||=|270|633
+Wyoming|Cowboys|WYO|492F24|2751|=|=|465|819
+Xavier|Musketeers|XAV|21304E|2752||=|312|666
+Yale|Bulldogs|YALE|004A81|43|=|=|466|820
+Youngstown State|Penguins|YSU|E51935|2754|=|=|209|621

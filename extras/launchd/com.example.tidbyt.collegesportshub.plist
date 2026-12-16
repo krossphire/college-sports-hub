@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.example.tidbyt.collegesportshub</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/bin/bash</string>
+		<string>YOUR_HOME/college-sports-hub/extras/scripts/refresh.sh</string>
+	</array>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PATH</key>
+		<string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+	</dict>
+	<!-- launchd fires every 60 s; refresh.sh self-throttles across 3 tiers:
+	     ~60 s while a game is live, ~5 min near tipoff/kickoff, ~15 min when idle. -->
+	<key>StartInterval</key>
+	<integer>60</integer>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>ProcessType</key>
+	<string>Background</string>
+	<key>StandardOutPath</key>
+	<string>YOUR_HOME/Library/Logs/tidbyt-collegesportshub.log</string>
+	<key>StandardErrorPath</key>
+	<string>YOUR_HOME/Library/Logs/tidbyt-collegesportshub.err</string>
+</dict>
+</plist>
