@@ -20,6 +20,9 @@
 	<integer>60</integer>
 	<key>RunAtLoad</key>
 	<true/>
+	<!-- 63 = 0077: files and logs created by the job are readable only by this user. -->
+	<key>Umask</key>
+	<integer>63</integer>
 	<key>ProcessType</key>
 	<string>Background</string>
 	<key>StandardOutPath</key>

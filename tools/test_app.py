@@ -247,7 +247,7 @@ def main(config):
     rc, _, err, gif = run_star_test(code, ["case=ariz_tmrw"])
     assert_eq(rc, 0, f"ariz_tmrw render ({err})")
     im = frames_of_bytes(gif)[0]
-    # Header is black (Andrew: black background, team-color text), so the gap is measured against black.
+    # Header background is black (team-color text), so the gap is measured against black.
     hdr_bg = (0, 0, 0)
     # Verify there is a clean gap of >= 2 pure black columns between left text and right tag (around x=39..45)
     blank_cols = [x for x in range(38, 46) if all(im.getpixel((x, y)) == hdr_bg for y in range(0, 9))]
@@ -322,12 +322,67 @@ def test_config_validation_live_bypass():
                 raise AssertionError(f"{label} crashed:\n{r.stderr}")
 
 
+def test_ncaa_url_validation():
+    """CSH-01: the optional NCAA mirror URL must be https on a public host; blank stays disabled."""
+    cases = [
+        ('', ''),
+        ('https://ncaa-api.henrygd.me', 'https://ncaa-api.henrygd.me/scoreboard/'),
+        ('https://mirror.example.com:8443/api/', 'https://mirror.example.com:8443/api/scoreboard/'),
+        ('https://8.8.8.8', 'https://8.8.8.8/scoreboard/'),
+        ('https://[2606:4700:4700::1111]', 'https://[2606:4700:4700::1111]/scoreboard/'),
+        ('HTTPS://Example.COM/scoreboard', 'https://Example.COM/scoreboard/'),
+        ('http://mirror.example.com', ''),
+        ('https://localhost', ''),
+        ('https://foo.localhost', ''),
+        ('https://printer.local', ''),
+        ('https://127.0.0.1', ''),
+        ('https://10.1.2.3', ''),
+        ('https://172.20.0.1', ''),
+        ('https://192.168.0.10', ''),
+        ('https://169.254.169.254', ''),
+        ('https://2130706433', ''),
+        ('https://0x7f000001', ''),
+        ('https://[::1]', ''),
+        ('https://[fe80::1]', ''),
+        ('https://[fd00::1]', ''),
+        ('https://[::ffff:127.0.0.1]', ''),
+        ('https://intranet', ''),
+        ('https://user:pw@example.com', ''),
+    ]
+    lines = []
+    for url, want in cases:
+        lines.append('    _assert(normalize_ncaa_base(%s) == %s, %s)' % (json.dumps(url), json.dumps(want), json.dumps('ncaa url ' + url)))
+    code = (
+        'load("college_sports_hub.star", "normalize_ncaa_base")\n'
+        'load("render.star", "render")\n'
+        'def _assert(cond, msg):\n'
+        '    if not cond:\n'
+        '        fail("ASSERT FAIL: " + msg)\n'
+        'def main(config):\n' + '\n'.join(lines) + '\n'
+        '    print("URL_ASSERTIONS_PASSED")\n'
+        '    return render.Root(child = render.Text("ok"))\n'
+    )
+    rc, out, err, _ = run_star_test(code)
+    if rc != 0 or 'URL_ASSERTIONS_PASSED' not in out:
+        raise AssertionError(f'NCAA URL validation failed:\n{out}\n{err}')
+
+
+def test_refresh_script():
+    """Run tests/test_refresh.sh (env parsing, redaction, sport lists, file modes) with a fake pixlet."""
+    script = ROOT / 'tests' / 'test_refresh.sh'
+    r = subprocess.run(['bash', str(script)], capture_output=True, text=True)
+    if r.returncode != 0:
+        raise AssertionError(f'refresh.sh tests failed:\n{r.stdout}\n{r.stderr}')
+
+
 def main():
     tests = [
         ("pixlet check, lint & refresh.sh syntax", test_lint_and_shell),
         ("Starlark fixture unit tests (ESPN + NCAA + DST + TBD + OT + paging)", test_unit_logic_starlark),
         ("Pixel-level layout, gap, icon & spoiler-free assertions", test_pixel_layouts_and_spoiler),
         ("Main entrypoint input validation (bad hex, bad tz, unknown team)", test_config_validation_live_bypass),
+        ("NCAA mirror URL validation (https only, no local/private hosts)", test_ncaa_url_validation),
+        ("refresh.sh hardening (env parsing, token redaction, sport lists)", test_refresh_script),
     ]
     failed = 0
     for name, fn in tests:

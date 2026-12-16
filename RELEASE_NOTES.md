@@ -1,21 +1,16 @@
-# College Sports Hub v1.0.0
+# College Sports Hub v1.0.1
 
-First public release of College Sports Hub, a game-day card for any NCAA Division I team on Tidbyt and other Pixlet-based 64x32 displays.
+Security hardening release. No change to how games are shown.
 
-**What it does**
-- Shows your school's football, men's basketball, and baseball games (women's basketball and softball optional) from 48 hours before the start to 48 hours after the final.
-- Upcoming: matchup, local start time, date, and TV. Live: scores, clock, and situation. Final: score and WIN/LOSS.
-- Hides itself when nothing is coming up.
-
-**Highlights**
-- Searchable picker with all 365 Division I schools.
-- Spoiler-free mode, team colors, and up to 3 games per cycle.
-- Free, no API keys. Uses ESPN's public endpoints, with an optional self-hosted NCAA mirror.
-
-**Notes**
-- Built and tested with Pixlet v0.34.0 on a Tidbyt Gen 1.
-- 64x32 only; 2x and square displays are not supported.
-- ESPN's endpoints are unofficial and may change.
+- The optional NCAA mirror URL must be an `https://` URL on a public host. Plain http, localhost, and private or link-local addresses are ignored.
+- The optional macOS push script (`extras/scripts/refresh.sh`) reads its settings file as plain `KEY=VALUE` lines instead of running it as shell code, so team names like Texas A&M and St. John's work quoted or unquoted.
+- The script warns if the settings file is readable by others and refuses it if others can write it.
+- Error logs now hide the API token as well as the device ID, and the token is only passed to push and delete.
+- Sport lists are parsed safely, and unknown sport names are ignored.
+- Private file permissions for logs and state files (`umask 077`, launchd `Umask` 63).
+- The team-table generator escapes ESPN fields, and debug icons go to a private temporary folder.
+- Removed the internal `PUBLISH_COMMANDS.md` note.
+- New tests for the push script and the NCAA mirror URL check.
 
 See CHANGELOG.md for details.
 

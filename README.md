@@ -71,7 +71,7 @@ pixlet serve college_sports_hub.star
 | Max screens | 3 | Games per cycle, 1 to 3 (the animation stays under 15 seconds). |
 | Page | 1 | Page 2 shows games 4 to 6 and hides when there are 3 or fewer. |
 | Data source | Auto | Auto, ESPN schedule only, ESPN scoreboard only, or NCAA mirror only. |
-| NCAA mirror URL | *(blank)* | Optional base URL of a self-hosted ncaa-api instance, used only as a last fallback. |
+| NCAA mirror URL | *(blank)* | Optional base URL of a self-hosted ncaa-api instance, used only as a last fallback. Must be an `https://` URL on a public host; blank, `http://`, localhost, and private or link-local addresses disable the mirror. |
 
 ## Data sources and attribution
 

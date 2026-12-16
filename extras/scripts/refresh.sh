@@ -8,7 +8,8 @@
 #     near (game starting within 2 h):               ~300 s (CSH_INTERVAL_NEAR)
 #     idle (distant upcoming, final only, or empty): ~900 s (CSH_INTERVAL_IDLE)
 # - Secrets come from ~/.config/tidbyt/env (TIDBYT_DEVICE_ID, TIDBYT_API_TOKEN).
-#   TIDBYT_API_TOKEN is exported in the environment (never passed on argv).
+#   TIDBYT_API_TOKEN is passed in the environment only to push and delete (never on argv,
+#   and never to pixlet render). The env file is parsed as KEY=VALUE lines, never executed.
 #   DRY_RUN=1 prints push/delete actions without pushing or mutating any state files.
 #
 # Optional settings in ~/.config/tidbyt/env (all have defaults):
@@ -27,6 +28,7 @@
 #   CSH_ACCENT_COLOR="#4C6A92"     used when CSH_USE_TEAM_COLOR=false
 #   CSH_SPOILER_MODE="off"         off | finals | all
 set -uo pipefail
+umask 077  # logs, state, markers and temp files stay private to this user
 
 ENV_FILE="${TIDBYT_ENV_FILE:-$HOME/.config/tidbyt/env}"
 [[ -f "$ENV_FILE" ]] || { echo "Missing $ENV_FILE" >&2; exit 1; }
@@ -41,17 +43,69 @@ stat_mtime() {
   if [[ "$(uname -s)" == "Darwin" ]]; then stat -f %m "$1" 2>/dev/null; else stat -c %Y "$1" 2>/dev/null; fi
 }
 
-# Warn if the secrets file is readable by group or others (portable across macOS and Linux).
+# Check the secrets file permissions (portable across macOS and Linux).
+if [[ ! -O "$ENV_FILE" ]]; then
+  echo "Refusing $ENV_FILE: it is not owned by the current user" >&2
+  exit 1
+fi
 env_mode=$(stat_mode "$ENV_FILE" || echo "")
-if [[ -n "$env_mode" && "$env_mode" != "600" && "$env_mode" != "400" ]]; then
-  echo "Warning: $ENV_FILE has permissions $env_mode (recommend chmod 600)" >&2
+env_perm=$(( 8#${env_mode:-0} ))
+if (( (env_perm & 8#022) != 0 )); then
+  echo "Refusing $ENV_FILE: permissions $env_mode allow others to write it (run: chmod 600 \"$ENV_FILE\")" >&2
+  exit 1
+fi
+if (( (env_perm & 8#044) != 0 )); then
+  echo "Warning: $ENV_FILE has permissions $env_mode and is readable by others (recommend chmod 600)" >&2
 fi
 
-# shellcheck disable=SC1090
-source "$ENV_FILE"
+# Parse KEY=VALUE lines without executing anything. Optional "export " prefix, surrounding
+# single or double quotes, blank lines and # comments are handled. Values are taken literally,
+# so team names like Texas A&M or St. John's work quoted or unquoted.
+load_env_file() {
+  local line key val q
+  while IFS= read -r line || [[ -n "$line" ]]; do
+    line="${line%$'\r'}"
+    line="${line#"${line%%[![:space:]]*}"}"
+    [[ -z "$line" || "$line" == \#* ]] && continue
+    if [[ "$line" =~ ^export[[:space:]]+(.*)$ ]]; then
+      line="${BASH_REMATCH[1]}"
+    fi
+    [[ "$line" == *=* ]] || { echo "Warning: ignoring malformed line in $ENV_FILE" >&2; continue; }
+    key="${line%%=*}"
+    val="${line#*=}"
+    key="${key%"${key##*[![:space:]]}"}"
+    if [[ ! "$key" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]]; then
+      echo "Warning: ignoring malformed key in $ENV_FILE" >&2
+      continue
+    fi
+    case "$key" in
+      TIDBYT_*|CSH_*|PIXLET) ;;
+      *) continue ;;  # only Tidbyt and College Sports Hub settings are loaded
+    esac
+    val="${val#"${val%%[![:space:]]*}"}"
+    q="${val:0:1}"
+    if [[ "$q" == '"' || "$q" == "'" ]]; then
+      val="${val:1}"
+      if [[ "$val" == *"$q"* ]]; then
+        val="${val%"$q"*}"  # up to the LAST matching quote, so a value like 'St. John's' keeps its apostrophe
+      else
+        echo "Warning: unterminated quote for $key in $ENV_FILE" >&2
+      fi
+    else
+      if [[ "$val" =~ ^(.*[^[:space:]])[[:space:]]+#.*$ ]]; then
+        val="${BASH_REMATCH[1]}"  # trailing " # comment"
+      fi
+      val="${val%"${val##*[![:space:]]}"}"
+    fi
+    printf -v "$key" '%s' "$val"
+  done < "$ENV_FILE"
+}
+load_env_file
 : "${TIDBYT_DEVICE_ID:?Set TIDBYT_DEVICE_ID in $ENV_FILE}"
 : "${TIDBYT_API_TOKEN:?Set TIDBYT_API_TOKEN in $ENV_FILE}"
-export TIDBYT_API_TOKEN
+# Keep TIDBYT_API_TOKEN as a plain (unexported) shell variable so pixlet render never sees it.
+# Only push and delete receive it, via a per-command environment prefix.
+export -n TIDBYT_API_TOKEN 2>/dev/null || true
 
 APP_DIR="${CSH_APP_DIR:-$(cd "$(dirname "$0")/../.." && pwd)}"
 STAR="$APP_DIR/college_sports_hub.star"
@@ -83,9 +137,18 @@ STATE="${CSH_STATE_DIR:-$HOME/.cache/tidbyt}"
 DRY="${DRY_RUN:-0}"
 mkdir -p "$STATE"
 
-command -v "$PIXLET" >/dev/null 2>&1 || { echo "pixlet not found. brew install tidbyt/tidbyt/pixlet" >&2; exit 1; }
+command -v "$PIXLET" >/dev/null 2>&1 || { echo "pixlet not found. brew install tidbyt/tidbyt/pixlet"; exit 1; }
 
-log() { echo "$(date '+%Y-%m-%d %H:%M:%S %Z') $*"; }
+# redact: replace the device ID and API token with placeholders (literal match, not a glob).
+redact() {
+  local s="$1" nl=$'\n'
+  s="${s//"$nl"/ }"
+  [[ -n "${TIDBYT_DEVICE_ID:-}" ]] && s="${s//"$TIDBYT_DEVICE_ID"/<device>}"
+  [[ -n "${TIDBYT_API_TOKEN:-}" ]] && s="${s//"$TIDBYT_API_TOKEN"/<token>}"
+  printf '%s' "${s:0:240}"
+}
+log() { echo "$(date '+%Y-%m-%d %H:%M:%S %Z') $(redact "$*")"; }
+warn() { echo "$(redact "$*")" >&2; }
 
 # ---- trim unbounded launchd logs (>1 MB) -----------------------------------------
 trim_log() {
@@ -195,7 +258,7 @@ render_one() {
     return 0
   fi
   local first_err
-  first_err=$(head -n 3 "$errf" 2>/dev/null | tr '\n' ' ' | cut -c1-240)
+  first_err=$(redact "$(head -n 3 "$errf" 2>/dev/null)")
   log "render error (source=$src, page=$pg): ${first_err:-unknown error}"
   return 1
 }
@@ -241,11 +304,11 @@ update() {
       echo "DRY_RUN: $PIXLET push --background --installation-id $id <device> $out"
     else
       local push_err
-      if push_err=$("$PIXLET" push --background --installation-id "$id" "$TIDBYT_DEVICE_ID" "$out" 2>&1); then
+      if push_err=$(TIDBYT_API_TOKEN="$TIDBYT_API_TOKEN" "$PIXLET" push --background --installation-id "$id" "$TIDBYT_DEVICE_ID" "$out" 2>&1); then
         printf '%s' "$new_hash" > "$marker"
         log "$id: pushed"
       else
-        log "$id: push failed: $(echo "${push_err//$TIDBYT_DEVICE_ID/<device>}" | tr '\n' ' ' | cut -c1-240)"
+        log "$id: push failed: $(redact "$push_err")"
         return 1
       fi
     fi
@@ -266,20 +329,45 @@ delete_installation() {
     return 0
   fi
   local del_err
-  if del_err=$("$PIXLET" delete "$TIDBYT_DEVICE_ID" "$id" 2>&1); then
+  if del_err=$(TIDBYT_API_TOKEN="$TIDBYT_API_TOKEN" "$PIXLET" delete "$TIDBYT_DEVICE_ID" "$id" 2>&1); then
     rm -f "$marker"
     log "$id: $reason"
   elif echo "$del_err" | grep -iqE "404|not found"; then
     rm -f "$marker"
     log "$id: already absent on device (404), cleared stale marker"
   else
-    log "$id: delete failed: $(echo "${del_err//$TIDBYT_DEVICE_ID/<device>}" | tr '\n' ' ' | cut -c1-240)"
+    log "$id: delete failed: $(redact "$del_err")"
   fi
+}
+
+KNOWN_SPORTS="football mens_basketball baseball womens_basketball softball"
+
+# Split a sport list on whitespace/commas without glob expansion; keep only known sports, drop duplicates.
+# Result is a space-separated string of validated names.
+parse_sports() {
+  local raw="$1" w out=""
+  local -a words=()
+  raw="${raw//,/ }"
+  set -f
+  read -ra words <<< "$raw"
+  set +f
+  for w in ${words[@]+"${words[@]}"}; do
+    if has_word "$w" "$KNOWN_SPORTS"; then
+      has_word "$w" "$out" || out="${out:+$out }$w"
+    else
+      warn "ignoring unknown sport in settings"
+    fi
+  done
+  printf '%s' "$out"
 }
 
 has_word() {
   local needle="$1" haystack="$2" w
-  for w in $haystack; do
+  local -a words=()
+  set -f
+  read -ra words <<< "$haystack"
+  set +f
+  for w in ${words[@]+"${words[@]}"}; do
     [[ "$w" == "$needle" ]] && return 0
   done
   return 1
@@ -287,26 +375,28 @@ has_word() {
 
 FAILS=0
 all_off=(football=false mens_basketball=false baseball=false womens_basketball=false softball=false)
+SPORT_LIST=$(parse_sports "$SPORTS")
+PAGE2_LIST=$(parse_sports "$PAGE2_SPORTS")
 
 if [[ "$MODE" == "combined" ]]; then
   toggles=("${all_off[@]}")
-  for s in $SPORTS; do toggles+=("$s=true"); done
+  for s in $SPORT_LIST; do toggles+=("$s=true"); done
   update "collegesportshub" "$DEFAULT_PAGE" "$SOURCE" "${toggles[@]}" || FAILS=$((FAILS+1))
-  if [[ -n "$PAGE2_SPORTS" ]]; then
+  if [[ -n "$PAGE2_LIST" ]]; then
     # Render page 2 immediately after page 1 using the same source to minimize page drift.
     update "collegesportshubp2" 2 "${LAST_USED_SOURCE:-$SOURCE}" "${toggles[@]}" || FAILS=$((FAILS+1))
   fi
 else
-  for s in $SPORTS; do
+  for s in $SPORT_LIST; do
     sid="collegesportshub$(short_id "$s")"
     update "$sid" "$DEFAULT_PAGE" "$SOURCE" "${all_off[@]}" "$s=true" || FAILS=$((FAILS+1))
-    if has_word "$s" "$PAGE2_SPORTS"; then
+    if has_word "$s" "$PAGE2_LIST"; then
       update "${sid}p2" 2 "${LAST_USED_SOURCE:-$SOURCE}" "${all_off[@]}" "$s=true" || FAILS=$((FAILS+1))
     fi
   done
   # Handle any sport listed in CSH_PAGE2_SPORTS that wasn't in CSH_SPORTS.
-  for s in $PAGE2_SPORTS; do
-    if ! has_word "$s" "$SPORTS"; then
+  for s in $PAGE2_LIST; do
+    if ! has_word "$s" "$SPORT_LIST"; then
       update "collegesportshub$(short_id "$s")p2" 2 "$SOURCE" "${all_off[@]}" "$s=true" || FAILS=$((FAILS+1))
     fi
   done

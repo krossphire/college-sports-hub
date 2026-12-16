@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Draw the 8x8 pixel-art sport balls (dark-header and light-header variants) as base64 PNG."""
-import base64, io, sys
+import base64, io, sys, tempfile
 from PIL import Image
 
 PAL_DARK = {
@@ -91,6 +91,7 @@ ICONS["SOFTBALL"] = [
 ]
 
 debug = "--debug" in sys.argv
+debug_dir = tempfile.mkdtemp(prefix="csh_icons_") if debug else None
 
 for suffix, pal in [("", PAL_DARK), ("_LIGHT", PAL_LIGHT)]:
     for name, rows in ICONS.items():
@@ -103,5 +104,5 @@ for suffix, pal in [("", PAL_DARK), ("_LIGHT", PAL_LIGHT)]:
         im.save(buf, "PNG", optimize=True)
         if debug:
             big = im.resize((80, 80), Image.NEAREST)
-            big.save("/tmp/icon_%s%s.png" % (name.lower(), suffix.lower()))
+            big.save("%s/icon_%s%s.png" % (debug_dir, name.lower(), suffix.lower()))
         print('%s%s_ICON = "%s"' % (name, suffix, base64.b64encode(buf.getvalue()).decode()))

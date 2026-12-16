@@ -231,13 +231,163 @@ def team_from_config(config):
     return s
 
 def normalize_ncaa_base(url):
+    """Validate the optional NCAA mirror URL. Blank or unsafe URLs disable the mirror."""
     u = (url or "").strip()
     if u == "":
         return ""
+    if not ncaa_url_is_safe(u):
+        return ""
+    u = "https://" + u[8:]  # normalize the scheme so the request URL is always lowercase https
     u = u.rstrip("/")
     if not u.endswith("/scoreboard"):
         u = u + "/scoreboard"
     return u + "/"
+
+_URL_BAD_CHARS = [" ", "@", "?", "#", "%", "\\"]
+_BLOCKED_HOST_SUFFIXES = [".localhost", ".local", ".internal", ".lan", ".home", ".home.arpa", ".intranet", ".corp"]
+
+def _all_digits(s):
+    return s != "" and s.isdigit()
+
+def _is_hex(s):
+    if s == "":
+        return False
+    for ch in s.lower().elems():
+        if ch not in "0123456789abcdef":
+            return False
+    return True
+
+def _ipv4_octets(host):
+    """Return [a, b, c, d] for a strict dotted-decimal IPv4 literal, else None."""
+    parts = host.split(".")
+    if len(parts) != 4:
+        return None
+    out = []
+    for p in parts:
+        if not _all_digits(p) or len(p) > 3 or (len(p) > 1 and p.startswith("0")):
+            return None
+        n = int(p)
+        if n > 255:
+            return None
+        out.append(n)
+    return out
+
+def _ipv4_blocked(o):
+    a, b = o[0], o[1]
+    if a in [0, 10, 127] or a >= 224:
+        return True  # this-network, private, loopback, multicast/reserved
+    if a == 100 and b >= 64 and b <= 127:
+        return True  # carrier-grade NAT
+    if a == 169 and b == 254:
+        return True  # link-local (includes cloud metadata)
+    if a == 172 and b >= 16 and b <= 31:
+        return True  # private
+    if a == 192 and b == 168:
+        return True  # private
+    if a == 192 and b == 0 and o[2] == 0:
+        return True
+    if a == 198 and (b == 18 or b == 19):
+        return True  # benchmarking
+    return False
+
+def _split_groups(h):
+    """Parse colon-separated IPv6 groups; None if malformed."""
+    if h == "":
+        return []
+    out = []
+    for g in h.split(":"):
+        if not _is_hex(g) or len(g) > 4:
+            return None
+        out.append(int(g, 16))
+    return out
+
+def _ipv6_blocked(addr):
+    """True when an IPv6 literal is malformed or not a public global-unicast address."""
+    a = addr.lower()
+    if a == "":
+        return True
+    if "." in a:  # embedded IPv4 tail, e.g. ::ffff:127.0.0.1
+        i = a.rfind(":")
+        tail = _ipv4_octets(a[i + 1:]) if i >= 0 else None
+        if tail == None or _ipv4_blocked(tail):
+            return True
+        a = a[:i + 1] + "0:0"
+    halves = a.split("::")
+    if len(halves) > 2:
+        return True
+    left = _split_groups(halves[0])
+    if left == None:
+        return True
+    if len(halves) == 1:
+        full = left
+        if len(full) != 8:
+            return True
+    else:
+        right = _split_groups(halves[1])
+        if right == None or len(left) + len(right) > 7:
+            return True
+        full = left + [0] * (8 - len(left) - len(right)) + right
+    if full[0] < 0x2000 or full[0] > 0x3FFF:
+        return True  # not global unicast: ::, ::1, fc00::/7, fe80::/10, ff00::/8, IPv4-mapped
+    if full[0] == 0x2001 and full[1] == 0x0DB8:
+        return True  # documentation range
+    return False
+
+def ncaa_url_is_safe(u):
+    """Allow only https:// URLs on public hosts (no localhost, loopback, private or link-local)."""
+    if len(u) < 9 or u[:8].lower() != "https://":
+        return False
+    for ch in u.elems():
+        if ch in _URL_BAD_CHARS or ord(ch) < 33 or ord(ch) > 126:
+            return False
+    rest = u[8:]
+    hostport = rest.split("/")[0]
+    if hostport == "":
+        return False
+    if hostport.startswith("["):
+        end = hostport.find("]")
+        if end < 0:
+            return False
+        after = hostport[end + 1:]
+        if after != "" and (not after.startswith(":") or not _all_digits(after[1:])):
+            return False
+        return not _ipv6_blocked(hostport[1:end])
+    host = hostport
+    if ":" in hostport:
+        hp = hostport.split(":")
+        if len(hp) != 2 or not _all_digits(hp[1]):
+            return False
+        host = hp[0]
+    host = host.lower()
+    if host.endswith("."):
+        host = host[:-1]
+    if host == "" or len(host) > 253:
+        return False
+    octets = _ipv4_octets(host)
+    if octets != None:
+        return not _ipv4_blocked(octets)
+    labels = host.split(".")
+
+    # Reject numeric-looking hosts that are not strict dotted decimal (decimal, hex or octal IPv4 forms).
+    numeric = True
+    for lab in labels:
+        if lab == "":
+            return False
+        if not (_all_digits(lab) or (lab.startswith("0x") and _is_hex(lab[2:]))):
+            numeric = False
+        for ch in lab.elems():
+            if not (ch.isalnum() or ch == "-"):
+                return False
+    if numeric or host.startswith("0x"):
+        return False
+    if len(labels) < 2:
+        return False  # single-label names are local
+    if host == "localhost":
+        return False
+    for suf in _BLOCKED_HOST_SUFFIXES:
+        if host.endswith(suf):
+            return False
+    return True
 
 def decode_team_row(row):
     p = row.split("|")
@@ -394,7 +544,7 @@ def _advanced_fields(show_advanced):
         schema.Text(
             id = "ncaa_api_url",
             name = "NCAA mirror URL (optional)",
-            desc = "Optional self-hosted ncaa-api base URL for tertiary fallback (leave blank to disable).",
+            desc = "Optional self-hosted ncaa-api base URL for tertiary fallback (leave blank to disable). Must be https on a public host.",
             icon = "server",
             default = "",
         ),

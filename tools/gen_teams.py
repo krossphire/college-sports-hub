@@ -135,6 +135,27 @@ for k, teams in lists.items():
         loc = LOCATION_ALIASES.get(loc, loc)
         by_loc.setdefault(loc, {}).setdefault(k, []).append(t)
 
+def starlark_escape(value):
+    """Escape a field for the pipe-separated TEAMS table inside a Starlark triple-quoted string.
+
+    Backslashes, double quotes and newlines/control characters are escaped, and the "|" column
+    separator is replaced with "/", so a surprising ESPN value cannot break out of the string or
+    shift the table columns.
+    """
+    out = []
+    for ch in str(value):
+        if ch == "\\":
+            out.append("\\\\")
+        elif ch == '"':
+            out.append('\\"')
+        elif ch == "|":
+            out.append("/")  # "|" separates columns, and Starlark decodes escapes before the split
+        elif ord(ch) < 32 or ord(ch) == 127:
+            out.append("\\u%04x" % ord(ch))
+        else:
+            out.append(ch)
+    return "".join(out)
+
 rows = []
 for loc, d in sorted(by_loc.items(), key=lambda kv: kv[0].lower()):
     # Division I only: keep schools present in D1 men's or women's basketball.
@@ -174,7 +195,7 @@ for loc, d in sorted(by_loc.items(), key=lambda kv: kv[0].lower()):
     fields = [loc, nick, abbr, color, base, fb_c, wbb_c, ids["bsb"], ids["sb"]]
     if ncaa:
         fields.append(ncaa)
-    rows.append("|".join(fields))
+    rows.append("|".join(starlark_escape(f) for f in fields))
 
 sys.stdout.write("\n".join(rows) + "\n")
 sys.stderr.write("%d D1 teams (%d bytes)\n" % (len(rows), sum(len(r) + 1 for r in rows)))
